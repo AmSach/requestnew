@@ -22,7 +22,7 @@ class Redis:
         for i in indexdata.keys():
             try:
                 listvalue.append(self.r.lindex(i,indexdata[i]).decode('utf8'))
-            except:
+            except Exception:
                 listvalue.append(None)
         return listvalue
     def delete(self,keysdata):
